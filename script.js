@@ -124,6 +124,29 @@ const syncThemeToggle = (isLight) => {
 
 syncThemeToggle(document.body.classList.contains('light-theme'));
 
+// The ChessPH card opens a details dialog. It stays a plain card so hover
+// scaling and the grid layout behave like the other project cards.
+const chessphCard = document.querySelector('.chessph-card');
+const chessphDialog = document.getElementById('chessph-dialog');
+
+if (chessphCard && chessphDialog) {
+  const openChessphDialog = () => {
+    if (!chessphDialog.open) chessphDialog.showModal();
+  };
+
+  chessphCard.addEventListener('click', openChessphDialog);
+
+  const chessphOpenHint = chessphCard.querySelector('.chessph-open-hint');
+  chessphOpenHint?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    openChessphDialog();
+  });
+
+  chessphDialog.addEventListener('click', (event) => {
+    if (event.target === chessphDialog) chessphDialog.close();
+  });
+}
+
 themeToggle?.addEventListener('click', () => {
   const isLight = document.body.classList.toggle('light-theme');
   try {

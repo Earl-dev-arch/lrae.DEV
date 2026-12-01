@@ -59,7 +59,8 @@
         color: #fafcff;
       }
 
-      /* Clean solid tech cards - zero glass, maximum performance */
+      /* Clean solid tech cards - zero glass, maximum performance.
+         Scoped to .card because the Projects section now uses .project-card. */
       .works .card,
       .works .card.purple,
       .works .card.white,
@@ -97,6 +98,338 @@
       body.light-theme .works .card a,
       body.light-theme .works .card .card-top span {
         color: #384321;
+      }
+
+      /* ---------- Projects: editorial media cards ---------- */
+      .projects-section .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .projects-section .project-card {
+        min-height: 360px;
+      }
+      .projects-section .project-card--featured {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: stretch;
+        min-height: 320px;
+      }
+      .projects-section .project-card--featured .project-media {
+        width: 46%;
+        flex-shrink: 0;
+        aspect-ratio: auto;
+        border-right: 1px solid #282c32;
+        border-bottom: 0;
+      }
+      .projects-section .project-card--featured .project-body {
+        justify-content: center;
+      }
+      .project-card p,
+      .project-tags,
+      .project-link {
+        max-width: 52ch;
+      }
+      .projects-section .project-card--featured .project-link {
+        margin-top: 6px;
+      }
+      .project-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #282c32;
+        border-radius: 20px;
+        background: #16181b;
+        color: #f5f5f0;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+        transition:
+          transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.32s ease,
+          box-shadow 0.32s ease;
+      }
+      .project-card:hover,
+      .project-card:focus-within {
+        transform: translateY(-6px);
+        border-color: #3c424b;
+        box-shadow: 0 20px 38px rgba(0, 0, 0, 0.3);
+      }
+      .project-media {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        aspect-ratio: 16 / 8;
+        border-bottom: 1px solid #282c32;
+        background:
+          radial-gradient(circle at 22% 26%, rgba(255, 255, 255, 0.07), transparent 55%),
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+          #101215;
+      }
+      .project-card--featured .project-media {
+        width: 46%;
+        flex-shrink: 0;
+        aspect-ratio: auto;
+        border-right: 1px solid #282c32;
+        border-bottom: 0;
+      }
+      .project-art {
+        width: 72%;
+        max-width: 340px;
+        stroke: rgba(245, 245, 240, 0.55);
+        stroke-linecap: round;
+        transition:
+          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+          stroke 0.32s ease;
+      }
+      .project-card:hover .project-art,
+      .project-card:focus-within .project-art {
+        transform: scale(1.05) rotate(-1.5deg);
+        stroke: #ffffff;
+      }
+      .project-media-mark {
+        position: absolute;
+        right: -6px;
+        bottom: -22px;
+        color: rgba(255, 255, 255, 0.045);
+        font: 700 clamp(64px, 9vw, 118px) "DM Mono", monospace;
+        letter-spacing: -0.09em;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .project-card:hover .project-media-mark {
+        transform: translate(-10px, -6px);
+      }
+      .project-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        padding: 6px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(11, 12, 14, 0.72);
+        color: #f1f1ec;
+        font: 700 9px "DM Mono", monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .project-media--photo {
+        background: #0d0f12;
+      }
+      .project-media-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: grayscale(0.55) contrast(1.06) brightness(0.92);
+        transition:
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          filter 0.4s ease;
+      }
+      .project-card:hover .project-media-img,
+      .project-card:focus-within .project-media-img {
+        transform: scale(1.05);
+        filter: grayscale(0) contrast(1.06) brightness(1);
+      }
+      .project-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 22px 22px;
+      }
+      .project-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+        color: #9aa09a;
+        font: 700 10px "DM Mono", monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .project-index {
+        color: #ffffff;
+      }
+      .project-meta i {
+        width: 26px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.5;
+      }
+      .project-card h2 {
+        margin: 0;
+        font-size: clamp(26px, 2.9vw, 38px);
+        line-height: 0.94;
+        letter-spacing: -0.06em;
+      }
+      .project-card--featured h2 {
+        font-size: clamp(32px, 4.2vw, 54px);
+      }
+      .project-card p {
+        margin: 0;
+        color: #b3b8b1;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 2px 0 4px;
+        padding: 0;
+        list-style: none;
+      }
+      .project-tags li {
+        padding: 5px 9px;
+        border: 1px solid #2c3037;
+        border-radius: 999px;
+        color: #cfd3cc;
+        font: 600 9px "DM Mono", monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition:
+          border-color 0.25s ease,
+          color 0.25s ease;
+      }
+      .project-card:hover .project-tags li {
+        border-color: #3e444d;
+        color: #f0f2ec;
+      }
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        padding: 0 0 4px;
+        border: 0;
+        border-bottom: 1px solid currentColor;
+        background: none;
+        color: #f5f5f0;
+        font: 700 10px "DM Mono", monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.25s ease;
+      }
+      .project-link b {
+        font-size: 14px;
+        line-height: 1;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .project-link:hover,
+      .project-link:focus-visible {
+        color: #ffffff;
+      }
+      .project-link:hover b,
+      .project-link:focus-visible b {
+        transform: translate(3px, -3px);
+      }
+
+      body.light-theme .project-card {
+        border-color: #d0d5cb;
+        background: #e8ebe3;
+        color: #111315;
+        box-shadow: 0 8px 20px rgba(44, 52, 42, 0.1);
+      }
+      body.light-theme .project-card:hover,
+      body.light-theme .project-card:focus-within {
+        border-color: #b3bbab;
+        box-shadow: 0 20px 34px rgba(44, 52, 42, 0.16);
+      }
+      body.light-theme .project-media {
+        border-color: #d0d5cb;
+        background:
+          radial-gradient(circle at 22% 26%, rgba(17, 19, 21, 0.06), transparent 55%),
+          linear-gradient(rgba(17, 19, 21, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+          linear-gradient(90deg, rgba(17, 19, 21, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+          #dfe3da;
+      }
+      body.light-theme .project-card--featured .project-media {
+        border-color: #d0d5cb;
+      }
+      body.light-theme .project-art {
+        stroke: rgba(17, 19, 21, 0.5);
+      }
+      body.light-theme .project-card:hover .project-art {
+        stroke: #111315;
+      }
+      body.light-theme .project-media-mark {
+        color: rgba(17, 19, 21, 0.06);
+      }
+      body.light-theme .project-badge {
+        border-color: rgba(17, 19, 21, 0.16);
+        background: rgba(245, 247, 242, 0.86);
+        color: #111315;
+      }
+      body.light-theme .project-meta {
+        color: #5d625c;
+      }
+      body.light-theme .project-index,
+      body.light-theme .project-card h2 {
+        color: #111315;
+      }
+      body.light-theme .project-card p {
+        color: #555b50;
+      }
+      body.light-theme .project-tags li {
+        border-color: #c9cfc3;
+        color: #4c5348;
+      }
+      body.light-theme .project-card:hover .project-tags li {
+        border-color: #a9b1a1;
+        color: #111315;
+      }
+      body.light-theme .project-link {
+        color: #111315;
+      }
+      body.light-theme .project-link:hover,
+      body.light-theme .project-link:focus-visible {
+        color: #4d7310;
+      }
+      @media (max-width: 900px) {
+        .projects-section .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .projects-section .project-card--featured {
+          flex-direction: column;
+          min-height: 0;
+        }
+        .projects-section .project-card--featured .project-media {
+          width: 100%;
+          aspect-ratio: 16 / 8;
+          min-height: 0;
+          border-right: 0;
+          border-bottom: 1px solid #282c32;
+        }
+      }
+      @media (max-width: 650px) {
+        .project-body {
+          padding: 18px 18px 20px;
+        }
+        .project-media-mark {
+          font-size: 74px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .project-card,
+        .project-card *,
+        .project-card *::before {
+          transition: none;
+        }
+        .project-card:hover,
+        .project-card:hover .project-art,
+        .project-card:hover .project-media-img,
+        .project-card:hover .project-media-mark {
+          transform: none;
+        }
       }
 
       .details-button {
@@ -824,6 +1157,7 @@
         <a href="#top">Home</a>
         <a href="#tools">Tools</a>
         <a href="#journey">Journey</a>
+        <a href="#projects">Projects</a>
         <a href="#work">Work</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -868,6 +1202,7 @@
           <a href="#top">Home</a>
           <a href="#tools">Tools</a>
           <a href="#journey">Journey</a>
+          <a href="#projects">Projects</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -1202,7 +1537,138 @@
         </div>
       </section>
 
-            <section id="work">
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <p class="label">SELECTED BUILDS</p>
+        <div class="work-heading">
+          <h2 class="scroll-reveal-left" id="projects-title">Projects<br /><span>built</span></h2>
+          <p>A few things I’ve built while learning, experimenting, and growing as a developer.</p>
+        </div>
+        <div class="works projects-grid">
+          <article class="project-card project-card--featured">
+            <div class="project-media project-media--photo">
+              <span class="project-badge">Collaboration</span>
+              <img
+                class="project-media-img"
+                src="projects/yourpath.jpg"
+                alt="A team working together on laptops around a shared table"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index"></span>
+                <i aria-hidden="true"></i>
+                <span>Web app</span>
+              </div>
+              <h2>YourPath.</h2>
+              <p>A collaborative project focused on building a useful web experience. I contributed to the project while growing my product and interface skills.</p>
+              <ul class="project-tags">
+                <li>Front-end</li>
+                <li>Collaboration</li>
+                <li>Interface</li>
+              </ul>
+              <a class="project-link" href="https://github.com/Earl-dev-arch" target="_blank" rel="noopener noreferrer">Explore on GitHub <b aria-hidden="true">↗</b></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media project-media--photo">
+              <span class="project-badge">Personal</span>
+              <img
+                class="project-media-img"
+                src="projects/lrae.jpg"
+                alt="A laptop screen filled with code on a dark desk"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index"></span>
+                <i aria-hidden="true"></i>
+                <span>Portfolio</span>
+              </div>
+              <h2>Lrae.DEV</h2>
+              <p>My personal portfolio, bringing together my work, development journey, tools, and a little bit of personality.</p>
+              <ul class="project-tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <a class="project-link" href="https://github.com/Earl-dev-arch" target="_blank" rel="noopener noreferrer">Explore on GitHub <b aria-hidden="true">↗</b></a>
+            </div>
+          </article>
+
+          <article class="project-card chessph-card">
+            <div class="project-media project-media--photo">
+              <span class="project-badge">Mobile game</span>
+              <img
+                class="project-media-img"
+                src="projects/chessph.jpg"
+                alt="Chess board with translucent blue glass pieces"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index"></span>
+                <i aria-hidden="true"></i>
+                <span>Game</span>
+              </div>
+              <h2>ChessPH</h2>
+              <p>A mobile chess game with bot matches, LAN play, puzzles, lessons, match history, and player progression.</p>
+              <ul class="project-tags">
+                <li>Java</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+              </ul>
+              <button class="project-link chessph-open-hint" type="button" aria-haspopup="dialog" aria-controls="chessph-dialog">View project details <b aria-hidden="true">↗</b></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <dialog class="project-dialog" id="chessph-dialog" aria-labelledby="chessph-dialog-title">
+        <div class="project-dialog-content">
+          <div class="project-dialog-header">
+            <div>
+              <p class="project-dialog-kicker">MOBILE GAME / PROJECT 03</p>
+              <h2 id="chessph-dialog-title">ChessPH</h2>
+            </div>
+            <form method="dialog">
+              <button class="project-dialog-close" aria-label="Close ChessPH details">&times;</button>
+            </form>
+          </div>
+          <div class="chessph-screenshots" aria-label="ChessPH screenshots">
+            <figure>
+              <img src="sshi/8e5778ad-83bc-4916-87c7-5306688c1a4d.jpeg" alt="ChessPH home screen showing player stats, bot play, LAN, puzzles, lessons, and settings" loading="lazy" />
+              <figcaption>HOME &amp; PLAYER STATS</figcaption>
+            </figure>
+            <figure>
+              <img src="sshi/50b90e00-e78c-4c22-8cb5-bc1e306b3ae4.jpeg" alt="ChessPH chessboard during a mobile game, with move controls below" loading="lazy" />
+              <figcaption>IN-GAME BOARD</figcaption>
+            </figure>
+          </div>
+          <div class="project-dialog-details">
+            <div class="project-dialog-block">
+              <h3 id="chessph-about-title">About the game</h3>
+              <p>ChessPH is a chess game developed to bring the classic game of chess into a modern digital experience. It allows players to enjoy chess anytime, whether playing alone against computer-controlled opponents or challenging friends through local multiplayer. Its main purpose is to provide an accessible platform where players can develop their strategic thinking, improve their problem-solving skills, and learn more about chess while enjoying competitive gameplay. ChessPH combines traditional chess rules with modern features such as player ratings, AI difficulty levels, and customizable chess pieces and boards.</p>
+            </div>
+            <div class="project-dialog-block">
+              <h3 id="chessph-tech-title">Languages used</h3>
+              <ul class="project-tech-list">
+                <li>Java</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>Android Studio</li>
+                <li>Solo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      <section id="work">
         <p class="label"></p>
         <div class="work-heading">
           <h2 class="scroll-reveal-left">Github<br /><span>Activity</span></h2>

@@ -147,6 +147,24 @@ if (chessphCard && chessphDialog) {
   });
 }
 
+// The "About me" header button opens a dialog with the whole story:
+// bio, facts, tools, journey, projects and contacts in one place.
+const aboutDialog = document.getElementById('about-dialog');
+
+if (aboutDialog) {
+  document.querySelectorAll('.about-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      mobileMenuPopup && (mobileMenuPopup.hidden = true);
+      mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+      if (!aboutDialog.open) aboutDialog.showModal();
+    });
+  });
+
+  aboutDialog.addEventListener('click', (event) => {
+    if (event.target === aboutDialog) aboutDialog.close();
+  });
+}
+
 themeToggle?.addEventListener('click', () => {
   const isLight = document.body.classList.toggle('light-theme');
   try {

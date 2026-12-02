@@ -1160,6 +1160,14 @@
         <a href="#projects">Projects</a>
         <a href="#work">Work</a>
         <a href="#contact">Contact</a>
+        <button class="about-toggle" type="button" aria-haspopup="dialog" aria-controls="about-dialog">
+          <svg class="about-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span class="about-toggle-label">About me</span>
+          <span class="about-toggle-arrow" aria-hidden="true">&nearr;</span>
+        </button>
       </nav>
       <div class="header-actions">
         <button
@@ -1205,6 +1213,14 @@
           <a href="#projects">Projects</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
+          <button class="about-toggle" type="button" aria-haspopup="dialog" aria-controls="about-dialog">
+            <svg class="about-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="8" r="3.4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            <span class="about-toggle-label">About me</span>
+            <span class="about-toggle-arrow" aria-hidden="true">&nearr;</span>
+          </button>
         </nav>
       </div>
       <a class="available" href="mailto:codthenew@gmail.com"
@@ -1661,8 +1677,91 @@
                 <li>JavaScript</li>
                 <li>HTML</li>
                 <li>Android Studio</li>
-                <li>Solo</li>
+                <li>WebView</li>
               </ul>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="project-dialog about-dialog" id="about-dialog" aria-labelledby="about-dialog-title">
+        <div class="project-dialog-content">
+          <div class="project-dialog-header">
+            <div>
+              <p class="project-dialog-kicker">ABOUT ME / EARL FRONTERAS</p>
+              <h2 id="about-dialog-title">Lrae<span>.DEV</span></h2>
+            </div>
+            <form method="dialog">
+              <button class="project-dialog-close" aria-label="Close about me">&times;</button>
+            </form>
+          </div>
+
+          <div class="about-hero">
+            <img class="about-photo" src="profile3.jpg" alt="Portrait of Earl Fronteras" />
+            <div>
+              <p class="about-roles">16-year-old &middot; ICT student &middot; Front-end developer</p>
+              <p>Hi, I&rsquo;m Earl &mdash; a 16-year-old ICT student from General Santos, Philippines, and an aspiring front-end junior developer focused on turning ideas into functional, engaging websites, and user-friendly web experiences. I&rsquo;m always building, learning, and sharpening my skills through hands-on projects.</p>
+              <p>For me, coding is more than writing lines of code. It&rsquo;s a way to solve problems, explore creative ideas, and create digital experiences people can genuinely use. My goal is to grow as a developer, take on new challenges, and contribute to projects that makes a positive impact.</p>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h3>Quick facts</h3>
+            <dl class="about-facts">
+              <div><dt>Name</dt><dd>Earl Fronteras</dd></div>
+              <div><dt>Age</dt><dd>16</dd></div>
+              <div><dt>Location</dt><dd>Gensan, PH</dd></div>
+              <div><dt>Role</dt><dd>Front-end Developer</dd></div>
+              <div><dt>Status</dt><dd>ICT Student</dd></div>
+              <div><dt>Experience</dt><dd>1+ Year</dd></div>
+            </dl>
+          </div>
+
+          <div class="about-section">
+            <h3>What I do</h3>
+            <p>I specialize in front-end web development, focusing on creating responsive, interactive, and visually appealing websites. I work with HTML, CSS, and JavaScript to turn concepts and designs into functional digital experiences. I also explore modern design approaches, improve website usability, and troubleshoot issues to ensure smooth performance across different devices. I continuously learn new technologies and techniques to enhance my development skills and deliver better results.</p>
+          </div>
+
+          <div class="about-section">
+            <h3>Tools I use</h3>
+            <ul class="project-tech-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Tailwind</li>
+              <li>Bootstrap</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Next.js</li>
+              <li>Node.js</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>Git &amp; GitHub</li>
+              <li>VS Code</li>
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>Linux</li>
+              <li>Proxmox</li>
+              <li>Antigravity</li>
+            </ul>
+          </div>
+
+          
+
+          <div class="about-section about-contact">
+            <h3>Say hello</h3>
+            <a href="mailto:codthenew@gmail.com">codthenew@gmail.com</a>
+            <a href="tel:09094313078">+63 909 431 3078</a>
+            <div class="social-links">
+              <a class="social-facebook" href="https://www.facebook.com/earl.dev.arch/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.8 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H8v3.1h2.7v8h3.1Z" /></svg>
+              </a>
+              <a class="social-tiktok" href="https://www.tiktok.com/@sermii.fttt?_r=1&_t=ZS-9B3vXrQmnOp" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3.2c.7 1.8 2.1 3 3.9 3.3v2.7c-1.1 0-2.2-.3-3.1-.9v8.1c0 2.7-2.2 4.8-4.9 4.8s-4.9-2.1-4.9-4.8 2.2-4.9 4.9-4.9c.6 0 1.2.1 1.7.3v2.8a2.8 2.8 0 0 0-1.7-.6c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V3.2h3.1Z" fill="currentColor" /></svg>
+              </a>
+              <a class="social-instagram" href="https://www.instagram.com/earl_dev_arch/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
+              </a>
             </div>
           </div>
         </div>

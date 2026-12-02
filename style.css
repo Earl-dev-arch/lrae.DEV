@@ -2718,6 +2718,32 @@ body.light-theme .mobile-nav .about-toggle:focus-visible .about-toggle-icon {
   }
 }
 
+/* Phone-only copy that lives in the header bar itself, next to the theme and
+   menu buttons. Hidden on desktop, where the nav already carries the pill. */
+.about-toggle--header {
+  display: none;
+}
+@media (max-width: 650px) {
+  .about-toggle--header {
+    display: inline-flex;
+    gap: 6px;
+    height: 34px;
+    margin-left: 0;
+    padding: 0 11px 0 4px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .about-toggle--header .about-toggle-icon {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+  }
+  /* Header-actions gap already spaces the group; the pill is first in it. */
+  .header-actions .about-toggle--header {
+    flex-shrink: 0;
+  }
+}
+
 .about-dialog {
   width: min(92vw, 720px);
 }

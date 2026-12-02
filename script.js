@@ -147,18 +147,30 @@ if (chessphCard && chessphDialog) {
   });
 }
 
-// The "About me" header button opens a dialog with the whole story:
-// bio, facts, tools, journey, projects and contacts in one place.
+// The "About me" button opens a dialog with the whole story: bio, facts,
+// tools, journey, projects and contacts in one place. There are three copies:
+// the top nav (desktop), the phone menu, and the phone header bar.
 const aboutDialog = document.getElementById('about-dialog');
+const headerAboutToggle = document.querySelector('.about-toggle--header');
 
 if (aboutDialog) {
+  // The always-visible header copy reports the dialog's state for assistive
+  // tech; the menu copy lives in a popup that is display:none while closed.
+  const syncHeaderAbout = () => {
+    headerAboutToggle?.setAttribute('aria-expanded', String(aboutDialog.open));
+  };
+
   document.querySelectorAll('.about-toggle').forEach((toggle) => {
     toggle.addEventListener('click', () => {
       mobileMenuPopup && (mobileMenuPopup.hidden = true);
       mobileMenuToggle?.setAttribute('aria-expanded', 'false');
       if (!aboutDialog.open) aboutDialog.showModal();
+      syncHeaderAbout();
     });
   });
+
+  aboutDialog.addEventListener('close', syncHeaderAbout);
+  syncHeaderAbout();
 
   aboutDialog.addEventListener('click', (event) => {
     if (event.target === aboutDialog) aboutDialog.close();

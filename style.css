@@ -2195,6 +2195,19 @@ body.light-theme .intro-screen {
     --cycle: 1.25s;
   }
 
+  /* Final word on phone sizing: the earlier 650px blocks leave the class at
+     ~31px with nowrap, so "환영합니다" and "SWAGAT" spill past the pill. */
+  body .intro-kicker {
+    width: min(320px, 82vw);
+    height: 48px;
+    font-size: clamp(16px, 6.4vw, 24px);
+    letter-spacing: -0.04em;
+  }
+
+  body .intro-kicker span {
+    padding: 0 12px;
+  }
+
   .intro-kicker span:nth-child(6),
   .intro-kicker span:nth-child(7) {
     letter-spacing: 0;
